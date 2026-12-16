@@ -1,0 +1,18 @@
+{
+  "name": "Prayer & Duas",
+  "short_name": "Prayer & Duas",
+  "description": "Daily Prayer Times, Duas, Tasbeeh, Qibla Compass & Hadith",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0f14",
+  "theme_color": "#0d0f14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

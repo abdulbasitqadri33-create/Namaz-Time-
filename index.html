@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>My Design — Namaz Time | Designed by Basit Niyazi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #07080b;
+      --gold: #F5B301;
+      --gold-bright: #FFD447;
+      --gold-deep: #C98200;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(245, 179, 1, 0.16) 0%, rgba(7, 8, 11, 0) 44%),
+        radial-gradient(circle at 12% 45%, rgba(245, 179, 1, 0.06) 0%, rgba(7, 8, 11, 0) 50%),
+        #07080b;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-arabic {
+      font-family: 'Noto Naskh Arabic', serif;
+    }
+    .font-urdu {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      line-height: 1.9;
+    }
+    /* 3D Gold Glass & Text */
+    .gold-gradient-bg {
+      background: linear-gradient(145deg, #FFD447 0%, #F5B301 55%, #D48800 100%);
+      box-shadow:
+        0 8px 22px rgba(245, 179, 1, 0.34),
+        inset 0 2px 2px rgba(255, 255, 255, 0.58),
+        inset 0 -3px 6px rgba(130, 72, 0, 0.42);
+    }
+    .gold-text-3d {
+      background: linear-gradient(180deg, #FFF3B0 0%, #F5B301 52%, #C47A00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 14px rgba(245, 179, 1, 0.34));
+    }
+    /* Frosted 3D Glass Hero Card */
+    .hero-card {
+      background:
+        radial-gradient(circle at 86% 48%, rgba(245, 179, 1, 0.28) 0%, rgba(245, 179, 1, 0.05) 48%, transparent 74%),
+        linear-gradient(155deg, rgba(28, 31, 40, 0.78) 0%, rgba(12, 13, 18, 0.92) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(245, 179, 1, 0.25);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.7),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.26),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.5);
+    }
+    /* 3D Glass Prayer Pill */
+    .prayer-pill {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.48),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .prayer-pill-active {
+      background: linear-gradient(155deg, #FFD447 0%, #F5B301 58%, #D98A00 100%);
+      border: 1px solid rgba(255, 240, 170, 0.85);
+      box-shadow:
+        0 12px 26px rgba(245, 179, 1, 0.42),
+        inset 0 2px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(140, 75, 0, 0.35);
+    }
+    /* Mini Widget Card */
+    .widget-card {
+      background:
+        radial-gradient(circle at 90% 50%, rgba(245, 179, 1, 0.22) 0%, transparent 55%),
+        linear-gradient(145deg, rgba(18, 20, 26, 0.92) 0%, rgba(8, 9, 12, 0.98) 100%);
+      border: 1px solid rgba(245, 179, 1, 0.32);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.18);
+    }
+    /* Bottom 3D Frosted Glass Dock */
+    .glass-nav {
+      background: linear-gradient(180deg, rgba(24, 27, 35, 0.78) 0%, rgba(11, 13, 18, 0.9) 100%);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+    }
+    .glass-btn {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    }
+    .dark-card {
+      background: linear-gradient(155deg, rgba(24, 27, 36, 0.84) 0%, rgba(12, 13, 18, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -5px 12px rgba(0, 0, 0, 0.4);
+    }
+    .tap-press:active {
+      transform: scale(0.95);
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 179, 1, 0.35); border-radius: 9999px; }
+  </style>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+  <div id="app" class="max-w-md mx-auto min-h-screen relative pb-28 px-4 pt-3 flex flex-col">
+    <!-- Minimal Clean Top Bar (Settings hidden behind gear icon) -->
+    <header class="flex items-center justify-between py-1.5 mb-2">
+      <div class="flex flex-col">
+        <span class="text-[11px] font-semibold tracking-wide text-[#F5B301]">My Design — Namaz Time</span>
+        <span class="text-[10px] text-slate-400">Designed by Basit Niyazi</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-widget-toggle" type="button" aria-label="Toggle Widget Mode" title="Widget View"
+          class="w-9 h-9 rounded-full glass-btn flex items-center justify-center text-[#F5B301] transition tap-press">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M3 10h18" />
+          </svg>
+        </button>
+        <button id="btn-settings" type="button" aria-label="Settings" title="Settings"
+          class="w-9 h-9 rounded-full glass-btn flex items-center justify-center text-white transition tap-press">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content" class="flex-1 space-y-3.5"></main>
+
+    <!-- Floating 3D Glass Bottom Tab Bar (5 tabs) -->
+    <nav aria-label="Primary Navigation"
+      class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[26rem] z-40">
+      <div class="glass-nav rounded-full p-1.5 flex items-center justify-between">
+        <button type="button" data-tab="today"
+          class="nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+          </svg>
+          <span>Today</span>
+        </button>
+        <button type="button" data-tab="duas"
+          class="nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Duas</span>
+        </button>
+        <button type="button" data-tab="tasbeeh"
+          class="nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="1.5" /><circle cx="17" cy="7.5" r="1.5" />
+            <circle cx="19" cy="12.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" />
+            <circle cx="12" cy="19.5" r="1.5" /><circle cx="7.5" cy="17.5" r="1.5" />
+            <circle cx="5" cy="12.5" r="1.5" /><circle cx="7" cy="7.5" r="1.5" />
+          </svg>
+          <span>Tasbeeh</span>
+        </button>
+        <button type="button" data-tab="qibla"
+          class="nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" stroke-linejoin="round" />
+          </svg>
+          <span>Qibla</span>
+        </button>
+        <button type="button" data-tab="hadith"
+          class="nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span>Hadith</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Settings & Install Modal -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-md dark-card rounded-3xl p-5 space-y-4 shadow-2xl border border-white/15 max-h-[88vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">Settings</h2>
+            <p class="text-[11px] text-[#F5B301]">Umm al-Qura · Hanafi Asr</p>
+          </div>
+          <button id="btn-close-modal" type="button" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20">✕</button>
+        </div>
+
+        <div class="space-y-3">
+          <button id="btn-use-gps" type="button"
+            class="w-full py-2.5 rounded-xl gold-gradient-bg text-slate-950 text-xs font-bold flex items-center justify-center gap-2 tap-press">
+            <span>📍 Use My Location (GPS)</span>
+          </button>
+
+          <div>
+            <label for="city-select" class="block text-[11px] font-semibold uppercase tracking-wider text-[#F5B301] mb-1.5">Or Select City</label>
+            <select id="city-select" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B301]">
+              <option value="jeddah">Jeddah, Saudi Arabia</option>
+              <option value="makkah">Makkah, Saudi Arabia</option>
+              <option value="madinah">Madinah, Saudi Arabia</option>
+              <option value="riyadh">Riyadh, Saudi Arabia</option>
+              <option value="karachi">Karachi, Pakistan</option>
+              <option value="lahore">Lahore, Pakistan</option>
+              <option value="islamabad">Islamabad, Pakistan</option>
+              <option value="dubai">Dubai, UAE</option>
+              <option value="london">London, UK</option>
+              <option value="newyork">New York, USA</option>
+              <option value="gps" disabled>Custom GPS Location</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/5 rounded-xl px-3.5 py-2.5 border border-white/10">
+            <div>
+              <p class="text-sm font-medium text-white">24-Hour Clock</p>
+              <p class="text-xs text-slate-400">Switch AM/PM and 24h</p>
+            </div>
+            <button id="toggle-24h" type="button" class="w-12 h-7 rounded-full bg-slate-700 p-1 transition flex items-center">
+              <span class="w-5 h-5 rounded-full bg-white transition transform"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/5 rounded-xl px-3.5 py-2.5 border border-white/10">
+            <div>
+              <p class="text-sm font-medium text-white">Tasbeeh Sound</p>
+              <p class="text-xs text-slate-400">Soft click feedback</p>
+            </div>
+            <button id="toggle-sound" type="button" class="w-12 h-7 rounded-full bg-[#F5B301] p-1 transition flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-white transition transform"></span>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-[#F5B301]/10 border border-[#F5B301]/30 p-3.5 space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#F5B301]">Add to Home Screen (Install)</p>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              <strong>iPhone (Safari):</strong> Tap Share <span class="text-[#F5B301]">↑</span> → <em>Add to Home Screen</em>.<br />
+              <strong>Android (Chrome):</strong> Tap Menu <span class="text-[#F5B301]">⋮</span> → <em>Install App</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle In-Page Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#F5B301] text-slate-950 text-xs font-bold shadow-lg"></div>
+  </div>
+
+  <script>
+    // --- Cities & Grounded Coordinates ---
+    const CITIES = {
+      jeddah: { name: 'Jeddah, Saudi Arabia', lat: 21.5433, lng: 39.1728, tzOffset: 3, tz: 'Asia/Riyadh' },
+      makkah: { name: 'Makkah, Saudi Arabia', lat: 21.4225, lng: 39.8262, tzOffset: 3, tz: 'Asia/Riyadh' },
+      madinah: { name: 'Madinah, Saudi Arabia', lat: 24.4672, lng: 39.6111, tzOffset: 3, tz: 'Asia/Riyadh' },
+      riyadh: { name: 'Riyadh, Saudi Arabia', lat: 24.7136, lng: 46.6753, tzOffset: 3, tz: 'Asia/Riyadh' },
+      karachi: { name: 'Karachi, Pakistan', lat: 24.8607, lng: 67.0011, tzOffset: 5, tz: 'Asia/Karachi' },
+      lahore: { name: 'Lahore, Pakistan', lat: 31.5204, lng: 74.3587, tzOffset: 5, tz: 'Asia/Karachi' },
+      islamabad: { name: 'Islamabad, Pakistan', lat: 33.6844, lng: 73.0479, tzOffset: 5, tz: 'Asia/Karachi' },
+      dubai: { name: 'Dubai, UAE', lat: 25.2048, lng: 55.2708, tzOffset: 4, tz: 'Asia/Dubai' },
+      london: { name: 'London, UK', lat: 51.5072, lng: -0.1276, tzOffset: 0, tz: 'Europe/London' },
+      newyork: { name: 'New York, USA', lat: 40.7128, lng: -74.0060, tzOffset: -5, tz: 'America/New_York' }
+    };
+
+    const PRAYERS = [
+      { key: 'Fajr', ur: 'فجر', ar: 'الفجر', day: false },
+      { key: 'Dhuhr', ur: 'ظہر', ar: 'الظهر', day: true },
+      { key: 'Asr', ur: 'عصر', ar: 'العصر', day: true },
+      { key: 'Maghrib', ur: 'مغرب', ar: 'المغرب', day: false },
+      { key: 'Isha', ur: 'عشاء', ar: 'العشاء', day: false }
+    ];
+
+    // --- Offline Solar Calculation (Umm al-Qura: Fajr 18.5°, Isha +90m, Hanafi Asr 2x shadow) ---
+    function toRad(d) { return d * Math.PI / 180; }
+    function toDeg(r) { return r * 180 / Math.PI; }
+    function fixAngle(a) { return a - 360 * Math.floor(a / 360); }
+    function fixHour(a) { return a - 24 * Math.floor(a / 24); }
+
+    function julianDate(year, month, day) {
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const D = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * D);
+      const q = fixAngle(280.459 + 0.98564736 * D);
+      const L = fixAngle(q + 1.915 * Math.sin(toRad(g)) + 0.020 * Math.sin(toRad(2 * g)));
+      const e = 23.439 - 0.00000036 * D;
+      const RA = toDeg(Math.atan2(Math.cos(toRad(e)) * Math.sin(toRad(L)), Math.cos(toRad(L)))) / 15;
+      const decl = toDeg(Math.asin(Math.sin(toRad(e)) * Math.sin(toRad(L))));
+      const eqt = q / 15 - fixHour(RA);
+      return { decl, eqt };
+    }
+
+    function computeSolarTimes(dateObj, lat, lng, tzOffset) {
+      const jd = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate()) - lng / (15 * 24);
+      const sp = sunPosition(jd + 0.5);
+      const dhuhr = fixHour(12 + tzOffset - lng / 15 - sp.eqt);
+
+      function sunAngleTime(angle, isMorning) {
+        const num = -Math.sin(toRad(angle)) - Math.sin(toRad(lat)) * Math.sin(toRad(sp.decl));
+        const den = Math.cos(toRad(lat)) * Math.cos(toRad(sp.decl));
+        const cosH = Math.min(1, Math.max(-1, num / den));
+        const t = toDeg(Math.acos(cosH)) / 15;
+        return dhuhr + (isMorning ? -t : t);
+      }
+
+      // Hanafi Asr: shadow factor = 2
+      const asrAngle = -toDeg(Math.atan(1 / (2 + Math.tan(toRad(Math.abs(lat - sp.decl))))));
+      const fajr = sunAngleTime(18.5, true);
+      const maghrib = sunAngleTime(0.833, false);
+      const asr = sunAngleTime(asrAngle, false);
+      const isha = maghrib + 1.5; // Umm al-Qura: 90 min after Maghrib
+
+      const fmt = h => {
+        h = fixHour(h + 0.5 / 60);
+        const hrs = Math.floor(h);
+        const mins = Math.floor((h - hrs) * 60);
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+      };
+      return { Fajr: fmt(fajr), Dhuhr: fmt(dhuhr), Asr: fmt(asr), Maghrib: fmt(maghrib), Isha: fmt(isha) };
+    }
+
+    function getHijriString(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(dateObj).replace(/\s*AH$/i, '') + ' AH';
+      } catch {
+        return '7 Rajab 1448 AH';
+      }
+    }
+
+    // --- Grounded Duas, Hadith & 99 Names of Allah ---
+    const DUAS = [
+      { id: 'd1', cat: 'Morning', title: 'Morning Remembrance', ar: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ', tr: 'Asbahna wa asbahal-mulku lillah, walhamdu lillah.', en: 'We have reached the morning and all sovereignty belongs to Allah, and all praise is for Allah.' },
+      { id: 'd2', cat: 'Salah', title: 'After Wudu', ar: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', tr: 'Ash-hadu alla ilaha illallahu wahdahu la sharika lah.', en: 'I bear witness that none has the right to be worshipped except Allah alone, without partner.' },
+      { id: 'd3', cat: 'Protection', title: 'Leaving Home', ar: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', tr: 'Bismillahi, tawakkaltu alallahi, wa la hawla wa la quwwata illa billah.', en: 'In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.' },
+      { id: 'd4', cat: 'Forgiveness', title: 'Sayyidul Istighfar', ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ', tr: 'Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana abduka.', en: 'O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant.' },
+      { id: 'd5', cat: 'Travel', title: 'Travel Supplication', ar: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ', tr: 'Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin.', en: 'Glory be to Him who has subjected this to us, and we could never have it by our efforts.' },
+      { id: 'd6', cat: 'Salah', title: 'Seeking Knowledge & Provision', ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', tr: 'Allahumma inni as-aluka ilman nafi’an, wa rizqan tayyiban, wa amalan mutaqabbalan.', en: 'O Allah, I ask You for beneficial knowledge, goodly provision, and accepted deeds.' }
+    ];
+
+    const HADITHS = [
+      { topic: 'Prayer', ar: 'مَثَلُ الصَّلَوَاتِ الْخَمْسِ كَمَثَلِ نَهْرٍ جَارٍ غَمْرٍ عَلَى بَابِ أَحَدِكُمْ يَغْتَسِلُ مِنْهُ كُلَّ يَوْمٍ خَمْسَ مَرَّاتٍ', en: 'The five daily prayers are like a flowing river at the door of one of you, in which he washes five times a day.', src: 'Sahih Muslim 668' },
+      { topic: 'Dhikr', ar: 'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', en: 'Two words are light on the tongue, heavy on the Scale: SubhanAllahi wa bihamdihi, SubhanAllahil-Azim.', src: 'Sahih al-Bukhari 6406' },
+      { topic: 'Intention', ar: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى', en: 'Actions are judged by intentions, and every person will have only what they intended.', src: 'Sahih al-Bukhari 1' },
+      { topic: 'Kindness', ar: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ', en: 'Your smiling in the face of your brother is charity.', src: 'Jami at-Tirmidhi 1956' }
+    ];
+
+    const DHIKR = [
+      { id: 'subhan', ar: 'سُبْحَانَ اللَّهِ', en: 'SubhanAllah', meaning: 'Glory be to Allah' },
+      { id: 'alhamd', ar: 'الْحَمْدُ لِلَّهِ', en: 'Alhamdulillah', meaning: 'All praise is due to Allah' },
+      { id: 'akbar', ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar', meaning: 'Allah is the Greatest' },
+      { id: 'astaghfir', ar: 'أَسْتَغْفِرُ اللَّهَ', en: 'Astaghfirullah', meaning: 'I seek forgiveness from Allah' },
+      { id: 'durood', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', en: 'Allahumma salli ala Muhammad', meaning: 'Peace and blessings upon Muhammad' }
+    ];
+
+    const NAMES_99 = [
+      ['الرَّحْمَنُ','Ar-Rahman','The Beneficent'],['الرَّحِيمُ','Ar-Rahim','The Merciful'],['الْمَلِكُ','Al-Malik','The King'],
+      ['الْقُدُّوسُ','Al-Quddus','The Most Sacred'],['السَّلَامُ','As-Salam','The Source of Peace'],['الْمُؤْمِنُ','Al-Mu’min','The Guardian of Faith'],
+      ['الْمُهَيْمِنُ','Al-Muhaymin','The Protector'],['الْعَزِيزُ','Al-Aziz','The Almighty'],['الْجَبَّارُ','Al-Jabbar','The Compeller'],
+      ['الْمُتَكَبِّرُ','Al-Mutakabbir','The Supreme'],['الْخَالِقُ','Al-Khaliq','The Creator'],['الْبَارِئُ','Al-Bari','The Evolver'],
+      ['الْمُصَوِّرُ','Al-Musawwir','The Fashioner'],['الْغَفَّارُ','Al-Ghaffar','The Constant Forgiver'],['الْقَهَّارُ','Al-Qahhar','The All-Prevailing'],
+      ['الْوَهَّابُ','Al-Wahhab','The Supreme Bestower'],['الرَّزَّاقُ','Ar-Razzaq','The Provider'],['الْفَتَّاحُ','Al-Fattah','The Supreme Solver'],
+      ['اَلْعَلِيْمُ','Al-Alim','The All-Knowing'],['الْقَابِضُ','Al-Qabid','The Withholder'],['الْبَاسِطُ','Al-Basit','The Extender'],
+      ['الْخَافِضُ','Al-Khafid','The Reducer'],['الرَّافِعُ','Ar-Rafi','The Exalter'],['الْمُعِزُّ','Al-Mu’izz','The Honourer'],
+      ['المُذِلُّ','Al-Mudhill','The Dishonourer'],['السَّمِيعُ','As-Sami','The All-Hearing'],['الْبَصِيرُ','Al-Basir','The All-Seeing'],
+      ['الْحَكَمُ','Al-Hakam','The Impartial Judge'],['الْعَدْلُ','Al-Adl','The Utterly Just'],['اللَّطِيفُ','Al-Latif','The Subtle One'],
+      ['الْخَبِيرُ','Al-Khabir','The All-Aware'],['الْحَلِيمُ','Al-Halim','The Most Forbearing'],['الْعَظِيمُ','Al-Azim','The Magnificent'],
+      ['الْغَفُورُ','Al-Ghafur','The Great Forgiver'],['الشَّكُورُ','Ash-Shakur','The Most Appreciative'],['الْعَلِيُّ','Al-Ali','The Most High'],
+      ['الْكَبِيرُ','Al-Kabir','The Most Great'],['الْحَفِيظُ','Al-Hafiz','The Preserver'],['المُقيِت','Al-Muqit','The Sustainer'],
+      ['الْحسِيبُ','Al-Hasib','The Reckoner'],['الْجَلِيلُ','Al-Jalil','The Majestic'],['الْكَرِيمُ','Al-Karim','The Most Generous'],
+      ['الرَّقِيبُ','Ar-Raqib','The Watchful'],['الْمُجِيبُ','Al-Mujib','The Responsive One'],['الْوَاسِعُ','Al-Wasi','The All-Encompassing'],
+      ['الْحَكِيمُ','Al-Hakim','The All-Wise'],['الْوَدُودُ','Al-Wadud','The Most Loving'],['الْمَجِيدُ','Al-Majid','The Glorious'],
+      ['الْبَاعِثُ','Al-Ba’ith','The Infuser of New Life'],['الشَّهِيدُ','Ash-Shahid','The All-Observing Witness'],['الْحَقُّ','Al-Haqq','The Absolute Truth'],
+      ['الْوَكِيلُ','Al-Wakil','The Trustee'],['الْقَوِيُّ','Al-Qawiyy','The All-Strong'],['الْمَتِينُ','Al-Matin','The Firm One'],
+      ['الْوَلِيُّ','Al-Waliyy','The Protecting Associate'],['الْحَمِيدُ','Al-Hamid','The Praiseworthy'],['الْمُحْصِي','Al-Muhsi','The All-Enumerating'],
+      ['الْمُبْدِئُ','Al-Mubdi','The Originator'],['الْمُعِيدُ','Al-Mu’id','The Restorer'],['الْمُحْيِي','Al-Muhyi','The Giver of Life'],
+      ['اَلْمُمِيتُ','Al-Mumit','The Bringer of Death'],['الْحَيُّ','Al-Hayy','The Ever-Living'],['الْقَيُّومُ','Al-Qayyum','The Sustainer'],
+      ['الْوَاجِدُ','Al-Wajid','The Perceiver'],['الْمَاجِدُ','Al-Majid','The Illustrious'],['الْواحِدُ','Al-Wahid','The One'],
+      ['اَلاَحَدُ','Al-Ahad','The Unique'],['الصَّمَدُ','As-Samad','The Eternal'],['الْقَادِرُ','Al-Qadir','The Omnipotent'],
+      ['الْمُقْتَدِرُ','Al-Muqtadir','The Creator of All Power'],['الْمُقَدِّمُ','Al-Muqaddim','The Expediter'],['الْمُؤَخِّرُ','Al-Mu’akhkhir','The Delayer'],
+      ['الأوَّلُ','Al-Awwal','The First'],['الآخِرُ','Al-Akhir','The Last'],['الظَّاهِرُ','Az-Zahir','The Manifest'],
+      ['الْبَاطِنُ','Al-Batin','The Hidden One'],['الْوَالِي','Al-Wali','The Sole Governor'],['الْمُتَعَالِي','Al-Muta’ali','The Self Exalted'],
+      ['الْبَرُّ','Al-Barr','The Source of Goodness'],['التَّوَابُ','At-Tawwab','The Ever-Pardoning'],['الْمُنْتَقِمُ','Al-Muntaqim','The Avenger'],
+      ['العَفُوُّ','Al-Afuww','The Pardoner'],['الرَّؤُوفُ','Ar-Ra’uf','The Most Kind'],['مَالِكُ الْمُلْكِ','Malik-ul-Mulk','Master of the Kingdom'],
+      ['ذُوالْجَلَالِ وَالإكْرَامِ','Dhul-Jalali wal-Ikram','Lord of Glory and Honour'],['الْمُقْسِطُ','Al-Muqsit','The Just One'],['الْجَامِعُ','Al-Jami','The Gatherer'],
+      ['الْغَنِيُّ','Al-Ghaniyy','The Self-Sufficient'],['الْمُغْنِي','Al-Mughni','The Enricher'],['اَلْمَانِعُ','Al-Mani','The Withholder'],
+      ['الضَّارَّ','Ad-Darr','The Distresser'],['النَّافِعُ','An-Nafi','The Propitious'],['النُّورُ','An-Nur','The Light'],
+      ['الْهَادِي','Al-Hadi','The Guide'],['الْبَدِيعُ','Al-Badi','The Incomparable Originator'],['اَلْبَاقِي','Al-Baqi','The Ever-Surviving'],
+      ['الْوَارِثُ','Al-Warith','The Inheritor'],['الرَّشِيدُ','Ar-Rashid','The Guide to the Right Path'],['الصَّبُورُ','As-Sabur','The Patient']
+    ];
+
+    // --- State ---
+    const loadS = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+    const saveS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    const state = {
+      tab: 'today',
+      widgetMode: false,
+      showNamesModal: false,
+      langUrdu: false, // toggles English <-> Urdu every 20s
+      cityKey: loadS('nt_city_key', 'jeddah'),
+      customCity: loadS('nt_custom_city', null),
+      use24h: loadS('nt_24h', false),
+      sound: loadS('nt_sound', true),
+      tasbeehCount: loadS('nt_tas_cnt', 0),
+      tasbeehTarget: loadS('nt_tas_tgt', 33),
+      dhikrId: loadS('nt_dhikr', 'subhan'),
+      hadithIdx: 0,
+      duaSearch: '',
+      namesSearch: '',
+      compassHeading: 0,
+      compassLive: false,
+      apiTimes: null,
+      hijriApi: null
+    };
+
+    function getActiveLocation() {
+      if (state.cityKey === 'gps' && state.customCity) return state.customCity;
+      return CITIES[state.cityKey] || CITIES.jeddah;
+    }
+
+    function getNowParts() {
+      const loc = getActiveLocation();
+      const now = new Date();
+      try {
+        if (loc.tz) {
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: loc.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          }).formatToParts(now);
+          const m = {};
+          parts.forEach(p => m[p.type] = p.value);
+          return { h24: +m.hour, m: +m.minute, s: +m.second, date: now };
+        }
+      } catch {}
+      return { h24: now.getHours(), m: now.getMinutes(), s: now.getSeconds(), date: now };
+    }
+
+    function getTodayTimes() {
+      if (state.apiTimes) return state.apiTimes;
+      const loc = getActiveLocation();
+      const now = new Date();
+      const tz = loc.tzOffset ?? (-now.getTimezoneOffset() / 60);
+      return computeSolarTimes(now, loc.lat, loc.lng, tz);
+    }
+
+    async function refreshFromApi() {
+      const loc = getActiveLocation();
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${loc.lat}&longitude=${loc.lng}&method=4&school=1`);
+        if (!res.ok) return;
+        const j = await res.json();
+        const t = j.data.timings;
+        const h = j.data.date.hijri;
+        const cl = x => x.split(' ')[0];
+        state.apiTimes = { Fajr: cl(t.Fajr), Dhuhr: cl(t.Dhuhr), Asr: cl(t.Asr), Maghrib: cl(t.Maghrib), Isha: cl(t.Isha) };
+        state.hijriApi = `${h.day} ${h.month.en} ${h.year} AH`;
+        render();
+      } catch { /* silent offline solar fallback */ }
+    }
+
+    function requestGpsLocation(isManual = false) {
+      if (!navigator.geolocation) {
+        if (isManual) showToast('Geolocation unavailable, using Jeddah');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const tzOffset = -new Date().getTimezoneOffset() / 60;
+          let cityName = `${lat.toFixed(2)}°, ${lng.toFixed(2)}°`;
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+            if (r.ok) {
+              const g = await r.json();
+              const addr = g.address || {};
+              cityName = [addr.city || addr.town || addr.state, addr.country].filter(Boolean).join(', ') || cityName;
+            }
+          } catch {}
+          state.customCity = { name: cityName, lat, lng, tzOffset };
+          state.cityKey = 'gps';
+          state.apiTimes = null;
+          saveS('nt_custom_city', state.customCity);
+          saveS('nt_city_key', 'gps');
+          saveS('nt_geo_asked', true);
+          showToast(`Location: ${cityName}`);
+          render();
+          refreshFromApi();
+        },
+        () => {
+          saveS('nt_geo_asked', true);
+          if (isManual) showToast('Location denied, using Jeddah');
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function fmtTime(hhmm) {
+      const [hS, mS] = hhmm.split(':');
+      let h = parseInt(hS, 10);
+      if (state.use24h) return `${String(h).padStart(2, '0')}:${mS}`;
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${mS} ${ap}`;
+    }
+
+    function computeNext(times) {
+      const now = getNowParts();
+      const nowSec = now.h24 * 3600 + now.m * 60 + now.s;
+      const list = PRAYERS.map(p => {
+        const [hh, mm] = times[p.key].split(':').map(Number);
+        return { ...p, hhmm: times[p.key], sec: hh * 3600 + mm * 60 };
+      });
+      let next = list.find(p => p.sec > nowSec);
+      if (!next) next = { ...list[0], sec: list[0].sec + 86400 };
+      const diff = Math.max(0, next.sec - nowSec);
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      return { next, countdown: `${h}:${m}:${s}` };
+    }
+
+    function sunOrMoonIcon(isDay, isActive) {
+      const color = isActive ? 'text-slate-950' : 'text-[#F5B301]';
+      if (isDay) {
+        return `<svg class="w-4 h-4 ${color}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+      }
+      return `<svg class="w-4 h-4 ${color}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function playClick(milestone = false) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = milestone ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(milestone ? 680 : 440, ctx.currentTime);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (milestone ? 0.18 : 0.06));
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + (milestone ? 0.19 : 0.07));
+      } catch {}
+    }
+
+    // --- Tab Renderers ---
+    function renderToday() {
+      const loc = getActiveLocation();
+      const times = getTodayTimes();
+      const { next, countdown } = computeNext(times);
+      const now = getNowParts();
+      const hr = state.use24h ? String(now.h24).padStart(2, '0') : String(now.h24 % 12 || 12).padStart(2, '0');
+      const mn = String(now.m).padStart(2, '0');
+      const period = state.use24h ? '24H' : (now.h24 >= 12 ? 'PM' : 'AM');
+      const hijri = state.hijriApi || getHijriString(now.date);
+
+      const nextHeading = state.langUrdu
+        ? `<span class="font-urdu text-sm text-[#F5B301]">اگلی نماز: ${next.ur}</span>`
+        : `<span class="text-xs font-bold uppercase tracking-wider text-[#F5B301]">Next Prayer: ${next.key}</span>`;
+
+      if (state.widgetMode) {
+        return `
+          <section class="widget-card rounded-3xl p-6 space-y-4 mt-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-[#F5B301]">Namaz Widget</span>
+              <span class="text-[11px] text-slate-400">${loc.name}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <div id="live-next-label">${nextHeading}</div>
+                <p class="text-2xl font-extrabold text-white mt-1">${fmtTime(next.hhmm)}</p>
+                <div class="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full bg-black/50 border border-[#F5B301]/40 text-xs">
+                  <span class="text-slate-300">Left</span>
+                  <span id="live-countdown" class="font-mono font-bold text-[#F5B301]">${countdown}</span>
+                </div>
+              </div>
+              <div class="text-right leading-[0.82] font-black select-none">
+                <span class="text-[11px] font-medium text-slate-300 block mb-1">Now/${period}</span>
+                <div id="live-hour" class="text-6xl gold-text-3d">${hr}</div>
+                <div id="live-min" class="text-6xl gold-text-3d">${mn}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <!-- Hero Card: Left Info Tightly Grouped + Right Huge Stacked 3D Gold Clock -->
+        <section class="hero-card rounded-3xl p-5">
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <!-- Left Side -->
+            <div class="col-span-7 space-y-1.5 pr-2 border-r border-white/10">
+              <div id="live-next-label">${nextHeading}</div>
+              <p class="text-3xl font-extrabold text-white tracking-tight leading-none">${fmtTime(next.hhmm)}</p>
+
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 border border-[#F5B301]/40 text-xs">
+                <span class="text-slate-300">${state.langUrdu ? 'باقی' : 'Left'}</span>
+                <span id="live-countdown" class="font-mono font-bold text-[#F5B301]">${countdown}</span>
+              </div>
+
+              <div class="pt-1 space-y-0.5">
+                <p class="text-xs font-semibold text-white/90 truncate">📍 ${loc.name}</p>
+                <p class="text-[11px] text-[#F5B301]/90 font-medium">${hijri}</p>
+              </div>
+            </div>
+
+            <!-- Right Side: Biggest Element (Stacked 3D Gold Clock) -->
+            <div class="col-span-5 flex flex-col items-center justify-center text-center pl-1">
+              <span class="text-[11px] font-semibold text-slate-300 tracking-wide mb-0.5">Now/${period}</span>
+              <div class="leading-[0.82] font-black tracking-tight select-none">
+                <div id="live-hour" class="text-[64px] gold-text-3d">${hr}</div>
+                <div class="h-[1px] w-14 mx-auto bg-[#F5B301]/30 my-0.5"></div>
+                <div id="live-min" class="text-[64px] gold-text-3d">${mn}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 Prayers in ONE Row (3D Glass Pills) -->
+        <section class="grid grid-cols-5 gap-1.5">
+          ${PRAYERS.map(p => {
+            const isNext = p.key === next.key;
+            const label = state.langUrdu
+              ? `<span class="font-urdu text-[11px] leading-tight">${p.ur}</span>`
+              : `<span class="text-[11px] font-bold">${p.key}</span>`;
+            return `
+              <div class="${isNext ? 'prayer-pill-active text-slate-950' : 'prayer-pill text-white'} rounded-2xl py-2.5 px-1 flex flex-col items-center justify-between text-center gap-1 transition">
+                ${sunOrMoonIcon(p.day, isNext)}
+                ${label}
+                <span class="text-[10px] font-bold ${isNext ? 'text-slate-900' : 'text-[#F5B301]'}">${fmtTime(times[p.key]).replace(' AM','a').replace(' PM','p')}</span>
+              </div>
+            `;
+          }).join('')}
+        </section>
+
+        <!-- Compact Black + Gold Live Mini-Widget + 99 Names Quick Pill -->
+        <section class="widget-card rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#F5B301]">Live Widget · Hanafi Asr</p>
+            <p class="text-xs text-slate-200 mt-0.5">${next.key} (${next.ar}) in <strong id="widget-cd" class="text-[#F5B301] font-mono">${countdown}</strong></p>
+          </div>
+          <button id="btn-open-99" type="button"
+            class="px-3 py-1.5 rounded-full gold-gradient-bg text-slate-950 text-[11px] font-bold tap-press">
+            99 Names
+          </button>
+        </section>
+      `;
+    }
+
+    function renderDuas() {
+      const q = state.duaSearch.trim().toLowerCase();
+      const list = DUAS.filter(d => !q || d.title.toLowerCase().includes(q) || d.en.toLowerCase().includes(q));
+      return `
+        <section class="space-y-3">
+          <div class="flex gap-2">
+            <input id="dua-search" type="search" value="${state.duaSearch}" placeholder="Search Masnoon Duas..."
+              class="flex-1 rounded-2xl bg-white/10 border border-white/15 px-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5B301]" />
+            <button id="btn-open-99" type="button" class="px-3.5 py-2 rounded-2xl gold-gradient-bg text-slate-950 text-xs font-bold whitespace-nowrap">99 Names</button>
+          </div>
+          ${list.map(d => `
+            <article class="dark-card rounded-3xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#F5B301]">${d.cat}</span>
+                <span class="text-xs font-semibold text-white">${d.title}</span>
+              </div>
+              <p class="font-arabic text-xl leading-loose text-right text-amber-200" dir="rtl">${d.ar}</p>
+              <p class="text-xs italic text-slate-300">${d.tr}</p>
+              <p class="text-xs text-slate-400 leading-relaxed">${d.en}</p>
+            </article>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function renderTasbeeh() {
+      const d = DHIKR.find(x => x.id === state.dhikrId) || DHIKR[0];
+      const pct = state.tasbeehTarget > 0 ? Math.min(100, Math.round((state.tasbeehCount / state.tasbeehTarget) * 100)) : 100;
+      const offset = 283 - (283 * pct) / 100;
+      return `
+        <section class="space-y-3">
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            ${DHIKR.map(x => `
+              <button type="button" data-dhikr="${x.id}"
+                class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                  x.id === state.dhikrId ? 'gold-gradient-bg text-slate-950' : 'bg-white/10 text-slate-300'
+                }">${x.en}</button>
+            `).join('')}
+          </div>
+          <div class="dark-card rounded-3xl p-5 flex flex-col items-center text-center space-y-4">
+            <div>
+              <p class="font-arabic text-3xl text-[#F5B301]" dir="rtl">${d.ar}</p>
+              <p class="text-sm font-bold text-white mt-1">${d.en}</p>
+              <p class="text-xs text-slate-400">${d.meaning}</p>
+            </div>
+            <button id="btn-tas-tap" type="button" class="relative w-48 h-48 rounded-full flex items-center justify-center tap-press">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#F5B301" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="283" stroke-dashoffset="${offset}" class="transition-all duration-200" />
+              </svg>
+              <div class="absolute inset-4 rounded-full bg-slate-900/95 border border-white/10 flex flex-col items-center justify-center">
+                <span class="text-5xl font-black gold-text-3d">${state.tasbeehCount}</span>
+                <span class="text-xs text-slate-400 mt-1">${state.tasbeehTarget > 0 ? `of ${state.tasbeehTarget}` : 'Unlimited'}</span>
+              </div>
+            </button>
+            <div class="w-full flex items-center justify-between pt-2 border-t border-white/10">
+              <div class="flex gap-1.5">
+                ${[33, 99, 100, 0].map(t => `
+                  <button type="button" data-tgt="${t}" class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                    state.tasbeehTarget === t ? 'bg-[#F5B301] text-slate-950' : 'bg-white/10 text-slate-300'
+                  }">${t === 0 ? '∞' : t}</button>
+                `).join('')}
+              </div>
+              <button id="btn-tas-reset" type="button" class="px-3.5 py-1 rounded-lg bg-white/10 text-xs font-semibold text-white">Reset</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQibla() {
+      const loc = getActiveLocation();
+      const kLat = toRad(21.4225), kLng = toRad(39.8262);
+      const uLat = toRad(loc.lat), uLng = toRad(loc.lng);
+      const dLng = kLng - uLng;
+      let brng = toDeg(Math.atan2(Math.sin(dLng), Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(dLng)));
+      brng = Math.round(((brng % 360) + 360) % 360 * 10) / 10;
+      const rot = brng - state.compassHeading;
+      return `
+        <section class="dark-card rounded-3xl p-5 flex flex-col items-center text-center space-y-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#F5B301]">Qibla Compass</p>
+            <h2 class="text-base font-bold text-white mt-0.5">${loc.name}</h2>
+            <p class="text-xs text-slate-400">Direction: <strong class="text-[#F5B301]">${brng}°</strong></p>
+          </div>
+          <div class="w-56 h-56">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <circle cx="100" cy="100" r="90" fill="rgba(10,12,18,0.85)" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              <g style="transform: rotate(${-state.compassHeading}deg); transform-origin: 100px 100px;">
+                <text x="100" y="24" text-anchor="middle" fill="#F5B301" font-size="12" font-weight="bold">N</text>
+                <text x="178" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">E</text>
+                <text x="100" y="184" text-anchor="middle" fill="#94a3b8" font-size="11">S</text>
+                <text x="22" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">W</text>
+              </g>
+              <g style="transform: rotate(${rot}deg); transform-origin: 100px 100px; transition: transform 0.2s;">
+                <polygon points="100,26 108,100 100,90 92,100" fill="#F5B301" />
+                <polygon points="100,174 106,100 100,90 94,100" fill="#475569" />
+              </g>
+              <circle cx="100" cy="100" r="6" fill="#FFD447" />
+            </svg>
+          </div>
+          <button id="btn-compass" type="button" class="w-full py-2.5 rounded-xl gold-gradient-bg text-slate-950 text-xs font-bold">
+            ${state.compassLive ? 'Live Compass Active' : 'Enable Phone Compass'}
+          </button>
+          <input id="compass-slider" type="range" min="0" max="359" value="${state.compassHeading}" class="w-full accent-[#F5B301]" />
+        </section>
+      `;
+    }
+
+    function renderHadith() {
+      const h = HADITHS[state.hadithIdx % HADITHS.length];
+      return `
+        <section class="space-y-3">
+          <div class="dark-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#F5B301]/15 text-[#F5B301] text-xs font-bold">${h.topic}</span>
+              <button id="btn-open-99" type="button" class="text-xs font-semibold text-[#F5B301] underline">99 Names of Allah</button>
+            </div>
+            <p class="font-arabic text-2xl leading-loose text-right text-amber-200" dir="rtl">${h.ar}</p>
+            <p class="text-sm text-slate-200 leading-relaxed">"${h.en}"</p>
+            <p class="text-xs font-semibold text-[#F5B301]">— ${h.src}</p>
+            <div class="flex gap-2 pt-2 border-t border-white/10">
+              <button id="btn-prev-h" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-white">← Prev</button>
+              <button id="btn-next-h" type="button" class="flex-1 py-2.5 rounded-xl gold-gradient-bg text-xs font-bold text-slate-950">Next →</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render99Names() {
+      const q = state.namesSearch.trim().toLowerCase();
+      const filtered = NAMES_99.filter(([ar, tr, en]) => !q || tr.toLowerCase().includes(q) || en.toLowerCase().includes(q));
+      return `
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-[#F5B301]">99 Names of Allah</h2>
+            <button id="btn-close-99" type="button" class="px-3 py-1 rounded-full bg-white/10 text-xs text-white">← Back</button>
+          </div>
+          <input id="names-search" type="search" value="${state.namesSearch}" placeholder="Search Asma-ul-Husna..."
+            class="w-full rounded-2xl bg-white/10 border border-white/15 px-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5B301]" />
+          <div class="grid grid-cols-2 gap-2.5">
+            ${filtered.map(([ar, tr, en], i) => `
+              <div class="dark-card rounded-2xl p-3 text-center space-y-1">
+                <p class="font-arabic text-2xl text-[#F5B301]" dir="rtl">${ar}</p>
+                <p class="text-xs font-bold text-white">${tr}</p>
+                <p class="text-[11px] text-slate-400">${en}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('main-content');
+      if (state.showNamesModal) main.innerHTML = render99Names();
+      else if (state.tab === 'today') main.innerHTML = renderToday();
+      else if (state.tab === 'duas') main.innerHTML = renderDuas();
+      else if (state.tab === 'tasbeeh') main.innerHTML = renderTasbeeh();
+      else if (state.tab === 'qibla') main.innerHTML = renderQibla();
+      else if (state.tab === 'hadith') main.innerHTML = renderHadith();
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = !state.showNamesModal && btn.dataset.tab === state.tab;
+        btn.className = `nav-tab flex-1 flex flex-col items-center justify-center py-2 px-2 rounded-full text-[11px] font-semibold transition-all ${
+          active ? 'gold-gradient-bg text-slate-950 -translate-y-0.5 scale-[1.03]' : 'text-slate-300/85 hover:text-white'
+        }`;
+      });
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const open99 = document.getElementById('btn-open-99');
+      if (open99) open99.addEventListener('click', () => { state.showNamesModal = true; render(); });
+      const close99 = document.getElementById('btn-close-99');
+      if (close99) close99.addEventListener('click', () => { state.showNamesModal = false; render(); });
+
+      const ns = document.getElementById('names-search');
+      if (ns) ns.addEventListener('input', e => {
+        state.namesSearch = e.target.value; render();
+        const el = document.getElementById('names-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+
+      const ds = document.getElementById('dua-search');
+      if (ds) ds.addEventListener('input', e => {
+        state.duaSearch = e.target.value; render();
+        const el = document.getElementById('dua-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+
+      document.querySelectorAll('[data-dhikr]').forEach(b => b.addEventListener('click', () => {
+        state.dhikrId = b.dataset.dhikr; saveS('nt_dhikr', state.dhikrId); render();
+      }));
+      document.querySelectorAll('[data-tgt]').forEach(b => b.addEventListener('click', () => {
+        state.tasbeehTarget = +b.dataset.tgt; saveS('nt_tas_tgt', state.tasbeehTarget); render();
+      }));
+      const tap = document.getElementById('btn-tas-tap');
+      if (tap) tap.addEventListener('click', () => {
+        state.tasbeehCount += 1;
+        const hit = state.tasbeehTarget > 0 && state.tasbeehCount === state.tasbeehTarget;
+        playClick(hit);
+        if (hit) showToast(`Completed ${state.tasbeehTarget}!`);
+        saveS('nt_tas_cnt', state.tasbeehCount);
+        render();
+      });
+      const rst = document.getElementById('btn-tas-reset');
+      if (rst) rst.addEventListener('click', () => { state.tasbeehCount = 0; saveS('nt_tas_cnt', 0); render(); });
+
+      const sl = document.getElementById('compass-slider');
+      if (sl) sl.addEventListener('input', e => { state.compassHeading = +e.target.value; render(); });
+      const cb = document.getElementById('btn-compass');
+      if (cb) cb.addEventListener('click', async () => {
+        try {
+          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const p = await DeviceOrientationEvent.requestPermission();
+            if (p !== 'granted') return showToast('Permission denied');
+          }
+          window.addEventListener('deviceorientation', ev => {
+            const h = ev.webkitCompassHeading ?? (ev.alpha != null ? 360 - ev.alpha : null);
+            if (h != null) { state.compassHeading = h; state.compassLive = true; if (state.tab === 'qibla') render(); }
+          });
+          state.compassLive = true; render();
+        } catch { showToast('Use slider on desktop'); }
+      });
+
+      const ph = document.getElementById('btn-prev-h');
+      const nh = document.getElementById('btn-next-h');
+      if (ph) ph.addEventListener('click', () => { state.hadithIdx = (state.hadithIdx - 1 + HADITHS.length) % HADITHS.length; render(); });
+      if (nh) nh.addEventListener('click', () => { state.hadithIdx = (state.hadithIdx + 1) % HADITHS.length; render(); });
+    }
+
+    // --- Global Controls ---
+    const modal = document.getElementById('modal-overlay');
+    function updateToggles() {
+      const t24 = document.getElementById('toggle-24h');
+      t24.className = `w-12 h-7 rounded-full p-1 transition flex items-center ${state.use24h ? 'bg-[#F5B301] justify-end' : 'bg-slate-700 justify-start'}`;
+      const ts = document.getElementById('toggle-sound');
+      ts.className = `w-12 h-7 rounded-full p-1 transition flex items-center ${state.sound ? 'bg-[#F5B301] justify-end' : 'bg-slate-700 justify-start'}`;
+    }
+
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      document.getElementById('city-select').value = state.cityKey;
+      updateToggles();
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+
+    document.getElementById('btn-widget-toggle').addEventListener('click', () => {
+      state.widgetMode = !state.widgetMode;
+      state.tab = 'today';
+      state.showNamesModal = false;
+      render();
+    });
+
+    document.getElementById('btn-use-gps').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      requestGpsLocation(true);
+    });
+
+    document.getElementById('city-select').addEventListener('change', e => {
+      state.cityKey = e.target.value;
+      state.apiTimes = null;
+      saveS('nt_city_key', state.cityKey);
+      render();
+      refreshFromApi();
+    });
+
+    document.getElementById('toggle-24h').addEventListener('click', () => {
+      state.use24h = !state.use24h; saveS('nt_24h', state.use24h); updateToggles(); render();
+    });
+    document.getElementById('toggle-sound').addEventListener('click', () => {
+      state.sound = !state.sound; saveS('nt_sound', state.sound); updateToggles();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      state.showNamesModal = false;
+      render();
+    }));
+
+    // 1-second live countdown + clock tick
+    setInterval(() => {
+      if (state.tab !== 'today' || state.showNamesModal) return;
+      const times = getTodayTimes();
+      const { countdown } = computeNext(times);
+      const now = getNowParts();
+      const cd = document.getElementById('live-countdown');
+      const wcd = document.getElementById('widget-cd');
+      const hr = document.getElementById('live-hour');
+      const mn = document.getElementById('live-min');
+      if (cd) cd.textContent = countdown;
+      if (wcd) wcd.textContent = countdown;
+      if (hr) hr.textContent = state.use24h ? String(now.h24).padStart(2, '0') : String(now.h24 % 12 || 12).padStart(2, '0');
+      if (mn) mn.textContent = String(now.m).padStart(2, '0');
+    }, 1000);
+
+    // 20-second English <-> Urdu toggle
+    setInterval(() => {
+      state.langUrdu = !state.langUrdu;
+      if (state.tab === 'today' && !state.showNamesModal) render();
+    }, 20000);
+
+    // Init
+    render();
+    refreshFromApi();
+    if (!loadS('nt_geo_asked', false)) {
+      requestGpsLocation(false);
+    }
+  if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
